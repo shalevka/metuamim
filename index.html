@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="morning">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מתואמים">
+<meta name="theme-color" content="#EDCDB2">
+<title>כדי שנהיה מתואמים 🧩</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== צבעים לפי שעה ===== */
+:root{
+  --shalev:#E9A23B; --dor:#E2603F; --both:#9B6BD1; --kids:#2E7D6E;
+  --font:'Heebo',system-ui,sans-serif;
+}
+html.morning{--bg:linear-gradient(180deg,#F5E4D2 0%,#EDCDB2 55%,#E3B898 100%);--text:#3B2216;--muted:#5E4031;--glass:rgba(255,248,240,.48);--border:rgba(255,255,255,.75);--row:rgba(255,255,255,.55);--s1:#B97350;--s2:#8E5236;--act:#3B2216;--actfg:#FFF6EC;--sheet:rgba(255,246,236,.96);--field:rgba(255,255,255,.7);--line:rgba(59,34,22,.12);--sun:#F7D3A8;--m1:#D9A27E;--m2:#CC8B66;--m3:#B97350}
+html.sunset{--bg:linear-gradient(180deg,#F8C9A0 0%,#EE9A78 45%,#B5606E 100%);--text:#3A1A16;--muted:#5A2A26;--glass:rgba(255,240,230,.55);--border:rgba(255,255,255,.7);--row:rgba(255,255,255,.5);--s1:#C2706A;--s2:#8E4A50;--act:#3A1A16;--actfg:#FFF1E6;--sheet:rgba(255,240,232,.96);--field:rgba(255,255,255,.7);--line:rgba(58,26,22,.14);--sun:#FFD79A;--m1:#B8675F;--m2:#8E4A50;--m3:#6A3446}
+html.night{--bg:linear-gradient(180deg,#1C1A38 0%,#2E2650 60%,#3E2F5C 100%);--text:#F5E9DA;--muted:#D6CBE3;--glass:rgba(40,32,72,.5);--border:rgba(255,255,255,.18);--row:rgba(255,255,255,.08);--s1:#7A62A8;--s2:#4A3A78;--act:#F5E9DA;--actfg:#1C1A38;--sheet:rgba(36,30,66,.97);--field:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);--sun:#F3E9D2;--m1:#3A3060;--m2:#2E2650;--m3:#221C40}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+html{background:var(--bg) fixed;background-color:var(--m3)}
+html.night{color-scheme:dark}
+#sun{position:fixed;border-radius:50%;background:var(--sun);z-index:0;pointer-events:none;transition:all .6s}
+html.morning #sun{width:140px;height:140px;left:max(20px,calc(50% - 175px + 160px));top:80px}
+html.sunset #sun{width:190px;height:190px;left:max(10px,calc(50% - 180px));top:235px}
+html.night #sun{width:68px;height:68px;left:max(26px,calc(50% - 160px));top:150px}
+@media (min-width:1000px){html.morning #sun{left:auto;right:23%;top:90px}html.sunset #sun{left:12%;top:300px}html.night #sun{left:8%;top:110px}}
+body{font-family:var(--font);color:var(--text);background:var(--bg);background-attachment:fixed;-webkit-tap-highlight-color:transparent;min-height:100vh}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#stars{display:none}
+html.night #stars{display:inline}
+#root{position:relative;z-index:1}
+
+/* ===== בסיס ===== */
+.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 22px 110px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:15px;font-weight:800}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:19px;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;padding:3px;border-radius:999px}
+.tab{flex:1;height:38px;border:none;border-radius:999px;background:transparent;font-size:14px}
+.tab.on{background:var(--act);color:var(--actfg);font-weight:800}
+.muted{color:var(--muted)}
+.big{font-weight:900;line-height:.86;letter-spacing:-4px;text-shadow:1px 1px 0 var(--s1),2px 2px 0 var(--s1),3px 3px 0 var(--s1),4px 4px 0 var(--s1),5px 5px 0 var(--s1),6px 6px 0 var(--s2),7px 7px 0 var(--s2),10px 14px 18px rgba(0,0,0,.22)}
+.big.huge{font-size:104px}
+.hero{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.hello{font-size:20px;font-weight:800}
+.dateline{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dateline .side{display:flex;flex-direction:column;padding-bottom:6px;gap:2px}
+.mname{font-size:14px;font-weight:800;letter-spacing:.3em}
+.kidsbadge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--kids);color:#fff;font-size:12px;font-weight:700;letter-spacing:0}
+.card{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.cardhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800}
+.ev{display:flex;align-items:center;gap:8px;background:var(--row);border-radius:14px;padding:4px 6px 4px 10px;min-height:36px;border:none;width:100%;text-align:right;font-size:14px}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.ev .t{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .k{font-size:14px}
+.ev .tm{font-size:12px;color:var(--muted);white-space:nowrap}
+.special{font-size:13px;font-weight:800;color:var(--both);background:none;border:none;padding:2px;text-align:right}
+html.night .special{color:#C9A8F0}
+.free{font-size:13px;color:var(--muted);padding:4px 2px}
+.navrow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.arrows{display:flex;gap:6px;align-items:center}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--glass);font-size:18px;display:flex;align-items:center;justify-content:center}
+.todaybtn{height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--glass);font-size:13px;font-weight:700}
+
+/* שבוע */
+.wday{display:flex;gap:10px;padding:6px 0}
+.wday+.wday{border-top:1px solid var(--line)}
+.dbox{width:46px;flex:none;border-radius:12px;padding:3px 0;text-align:center;align-self:flex-start;background:none;border:none}
+.dbox.today{background:var(--act);color:var(--actfg)}
+.dbox .dn{font-size:11px}.dbox .dd{font-size:17px;font-weight:800;line-height:1.1}
+.wcol{flex:1;display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+.kidsbar{display:flex;align-items:center;gap:6px;background:var(--kids);color:#fff;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
+.kidsframe{outline:2px solid var(--kids);outline-offset:-2px}
+
+/* חודש */
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead div{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.mcell{height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px;border:none;background:none;border-bottom:3px solid transparent}
+.mcell.out{opacity:.38}
+.mcell.kids{border-bottom-color:var(--kids)}
+.mcell .n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.mcell.today .n{background:var(--act);color:var(--actfg);font-weight:800}
+.mcell.sel .n{box-shadow:0 0 0 2px var(--both)}
+.dots{display:flex;gap:3px;height:9px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%}
+.dots .cake{font-size:9px;line-height:1}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+
+/* שנה */
+.ygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ymonth{padding:8px 6px;border-radius:18px;border:1px solid var(--border);background:var(--glass);text-align:center}
+.ymonth.cur{outline:2px solid var(--act)}
+.ymonth .yt{font-size:12px;font-weight:800;margin-bottom:4px}
+.ymini{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.ymini span{font-size:8px;line-height:13px;border-radius:4px}
+.ymini span.has{color:#fff;font-weight:700}
+.ymini span.tdy{outline:1.5px solid var(--text)}
+
+/* כפתור הוספה */
+.fab{position:fixed;left:22px;bottom:calc(24px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:none;background:var(--act);box-shadow:0 10px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:5}
+
+/* חלון הוספה/הגדרות */
+.overlay{position:fixed;inset:0;background:rgba(30,18,12,.4);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--sheet);border-radius:30px 30px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.sheet h2{margin:0;font-size:24px;font-weight:900}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.inp{width:100%;height:48px;border-radius:16px;border:none;background:var(--field);font-size:16px;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:38px;padding:0 11px;border-radius:999px;border:none;background:var(--field);font-size:14px}
+.chip.on{background:var(--act);color:var(--actfg);font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:44px;border-radius:14px;border:none;background:var(--field);font-size:14px}
+.seg button.on{background:var(--act);color:var(--actfg);font-weight:800}
+.who{display:flex;gap:8px}
+.who button{flex:1;height:62px;border-radius:18px;border:none;background:var(--field);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.who button .e{font-size:22px}
+.who button.on{font-weight:800;color:#1E120C;box-shadow:0 0 0 3px var(--act)}
+.two{display:flex;gap:10px}.two>*{flex:1;min-width:0}
+.switch{height:48px;border-radius:14px;background:var(--field);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px;border:none;width:100%}
+.knob{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:.2s}
+.knob::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch[aria-checked="true"] .knob{background:var(--both)}
+.switch[aria-checked="true"] .knob::after{right:19px}
+.primary{height:56px;border-radius:18px;border:none;background:var(--act);color:var(--actfg);font-size:18px;font-weight:800}
+.ghost{height:48px;border-radius:16px;border:1.5px dashed var(--muted);background:transparent;font-size:15px}
+.danger{height:48px;border-radius:16px;border:none;background:rgba(190,50,40,.14);color:#B3261E;font-size:15px;font-weight:700}
+html.night .danger{color:#FFB4AB}
+.hint{font-size:12px;color:var(--muted)}
+
+/* כניסה */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.login .box{width:100%;max-width:400px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;border-radius:30px}
+.login h1{margin:0;font-size:28px;font-weight:900}
+.err{color:#B3261E;font-size:14px;font-weight:700;min-height:20px}
+html.night .err{color:#FFB4AB}
+
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--act);color:var(--actfg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.sync{font-size:11px;color:var(--muted);text-align:center}
+.demo{background:var(--both);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:4px;border-radius:10px}
+
+/* ===== מחשב: היום + חודש ===== */
+.desk{display:none}
+@media (min-width:1000px){
+  .wrap.phone{display:none}
+  .desk{display:grid;grid-template-columns:400px 1fr;gap:28px;padding:32px 40px 110px;max-width:1440px;margin:0 auto;align-items:start}
+  .desk aside{display:flex;flex-direction:column;gap:12px;position:sticky;top:24px}
+  .desk main{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .desk .big.huge{font-size:130px;letter-spacing:-5px}
+  .desk .mcell{height:92px;align-items:stretch;padding:6px 6px 0}
+  .desk .mcell .n{align-self:flex-start;width:30px;height:30px}
+  .desk .mcell .dots{display:none}
+  .desk .mcell .mini{display:flex}
+  .desk .ygrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .desk .ymini span{font-size:10px;line-height:17px}
+  .desk .wday .dbox{width:60px}
+  .fab{left:auto;right:40px}
+  .sheet{border-radius:30px;margin-bottom:4vh}
+  .overlay{align-items:center}
+}
+.mini{display:none;flex-direction:column;gap:2px;width:100%;overflow:hidden}
+.mini span{font-size:11px;border-radius:6px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;color:#fff;font-weight:600}
+.mini span.sp{background:none;color:var(--both);font-weight:800;padding:0 2px}
+html.night .mini span.sp{color:#C9A8F0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="scene" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="none">
+  <g id="stars"></g>
+  <path d="M0 330 L70 270 L120 300 L200 215 L270 285 L320 250 L390 300 L390 844 L0 844Z" fill="var(--m1)"></path>
+  <path d="M0 470 C 120 420 220 500 390 440 L390 844 L0 844Z" fill="var(--m2)"></path>
+  <path d="M0 650 C 140 610 250 690 390 640 L390 844 L0 844Z" fill="var(--m3)"></path>
+</svg>
+<div id="sun" aria-hidden="true"></div>
+<div id="root"></div>
+
+<script>
+/* ============================================================
+   הגדרה אחת שצריך למלא: הכתובת של השרת (Apps Script /exec)
+   כל עוד היא ריקה – האתר עובד במצב הדגמה עם נתוני דמה.
+   ============================================================ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxQMo0kYGZxo6OVr9fn8qqkZ9U6kaGReDXlT7yO-k0agSe7aEgO7qlKwOz2Cf7el7v9QQ/exec';
+
+/* ---------- קבועים ---------- */
+const PEOPLE = {
+  shalev:{name:'שלו', e:'🦂', c:'var(--shalev)'},
+  dor:   {name:'דור', e:'🦀', c:'var(--dor)'},
+  both:  {name:'ביחד',e:'💞', c:'var(--both)'}
+};
+const KINDS = [
+  {k:'out',    e:'❌', t:'הוא יוצא'},
+  {k:'study',  e:'🎓', t:'לימודים'},
+  {k:'maccabi',e:'⚽', t:'מכבי'},
+  {k:'sport',  e:'🤸‍♂️', t:'ספורט'},
+  {k:'party',  e:'🎉', t:'אירוע / חברים'},
+  {k:'kids',   e:'🧒', t:'ילדים'},
+  {k:'work',   e:'💻', t:'מלגה'}
+];
+const KIND = Object.fromEntries(KINDS.map(k=>[k.k,k]));
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DAYS1 = ['א','ב','ג','ד','ה','ו','ש'];
+const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const DEMO = !API_URL || new URLSearchParams(location.search).has('demo');
+
+/* ---------- מצב ---------- */
+const S = {
+  me: localStorage.getItem('mt_me') || '',
+  pw: localStorage.getItem('mt_pw') || '',
+  events: [], settings: {},
+  view: 'today', cursor: today(), sel: today(),
+  syncedAt: null, sheet: null
+};
+try { const c = JSON.parse(localStorage.getItem('mt_cache')||'null'); if (c && !DEMO) { S.events=c.events||[]; S.settings=c.settings||{}; } } catch(e){}
+
+/* ---------- תאריכים ---------- */
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function today(){return ymd(new Date())}
+function addDays(s,n){const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
+function addMonths(s,n){const d=parse(s);d.setDate(1);d.setMonth(d.getMonth()+n);return ymd(d)}
+function sundayOf(s){const d=parse(s);d.setDate(d.getDate()-d.getDay());return ymd(d)}
+function dayDiff(a,b){return Math.round((parse(b)-parse(a))/864e5)}
+function weekNo(s){const jan1=parse(s.slice(0,4)+'-01-01');return Math.floor(dayDiff(sundayOf(ymd(jan1)),sundayOf(s))/7)+1}
+function nice(s){const d=parse(s);return d.getDate()+'.'+(d.getMonth()+1)}
+
+/* ---------- אירועים ביום ---------- */
+function occursOn(ev,s){
+  if (ev.repeat==='yearly') return ev.date.slice(5)===s.slice(5);
+  if (ev.repeat==='weekly') return s>=ev.date && parse(s).getDay()===parse(ev.date).getDay();
+  return ev.date===s;
+}
+function itemsOn(s){
+  const list=S.events.filter(e=>occursOn(e,s));
+  return list.sort((a,b)=>{
+    if(a.type!==b.type) return a.type==='special'?-1:1;
+    return (a.time||'00:00').localeCompare(b.time||'00:00');
+  });
+}
+function isKids(s){
+  const k=S.settings.kidsWeekStart; if(!k) return false;
+  const w=Math.round(dayDiff(sundayOf(k),sundayOf(s))/7);
+  return ((w%2)+2)%2===0;
+}
+
+/* ---------- רקע לפי שעה ---------- */
+function applyTheme(){
+  const h=new Date().getHours();
+  const t = h>=5&&h<16 ? 'morning' : h>=16&&h<19 ? 'sunset' : 'night';
+  const H=document.documentElement;
+  if(!H.classList.contains(t)){
+    H.className=t;
+    document.querySelector('meta[name=theme-color]').content = t==='night'?'#1C1A38':t==='sunset'?'#F8C9A0':'#EDCDB2';
+  }
+}
+(function stars(){let g='';let x=7;for(let i=0;i<40;i++){x=(x*9301+49297)%233280;const cx=x%390;x=(x*9301+49297)%233280;const cy=x%380;g+=`<circle cx="${cx}" cy="${cy}" r="${1+(i%3)*.5}" fill="#FFF6E0" opacity="${.5+(i%3)*.2}"/>`}document.getElementById('stars').innerHTML=g})();
+function greeting(){const h=new Date().getHours();return h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':h>=17&&h<21?'ערב טוב':'לילה טוב'}
+
+/* ---------- שרת ---------- */
+async function api(action,payload={}){
+  if(DEMO) return demoApi(action,payload);
+  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pw:S.pw,me:S.me,action,...payload})});
+  const data=await res.json();
+  if(!data.ok) throw new Error(data.error||'error');
+  return data;
+}
+function remember(){ if(!DEMO) localStorage.setItem('mt_cache',JSON.stringify({events:S.events,settings:S.settings})); }
+async function load(silent){
+  try{
+    const d=await api('load');
+    S.events=d.events; S.settings=d.settings||{}; S.syncedAt=new Date(); remember(); render();
+    return true;
+  }catch(e){
+    if(e.message==='wrong_password'){ logout(); toast('הסיסמה השתנתה – צריך להיכנס שוב'); }
+    else if(!silent) toast('אין חיבור כרגע – מציג את מה ששמור');
+    return false;
+  }
+}
+
+/* ---------- מצב הדגמה ---------- */
+let demoDb=null;
+function demoApi(action,p){
+  if(!demoDb){
+    const t=today(), sun=sundayOf(t);
+    const id=()=>Math.random().toString(36).slice(2,10);
+    demoDb={settings:{kidsWeekStart:sun},events:[
+      {id:id(),title:'דיון בבית משפט',who:'dor',kind:'',type:'event',date:t,time:'09:30',repeat:'none'},
+      {id:id(),title:'לאסוף חבילה מהדואר',who:'shalev',kind:'',type:'event',date:t,time:'',repeat:'none'},
+      {id:id(),title:'ארוחת ערב בבית',who:'both',kind:'',type:'event',date:t,time:'20:30',repeat:'none'},
+      {id:id(),title:'הרצאה',who:'shalev',kind:'study',type:'event',date:addDays(t,1),time:'17:00',repeat:'none'},
+      {id:id(),title:'מלגה',who:'shalev',kind:'work',type:'event',date:addDays(sun,-7),time:'10:00',repeat:'weekly'},
+      {id:id(),title:'מכבי',who:'dor',kind:'maccabi',type:'event',date:addDays(sun,6),time:'20:00',repeat:'none'},
+      {id:id(),title:'ערב עם חברים',who:'both',kind:'party',type:'event',date:addDays(t,4),time:'21:00',repeat:'none'},
+      {id:id(),title:'אימון',who:'dor',kind:'sport',type:'event',date:addDays(t,2),time:'07:00',repeat:'weekly'},
+      {id:id(),title:'יום מיוחד לדוגמה 🎂',who:'both',kind:'special',type:'special',date:addDays(t,9),time:'',repeat:'yearly'}
+    ]};
+  }
+  if(action==='save'){const e={...p.event};if(!e.id){e.id=Math.random().toString(36).slice(2,10);demoDb.events.push(e)}else{const i=demoDb.events.findIndex(x=>x.id===e.id);demoDb.events[i]=e}}
+  if(action==='delete'){demoDb.events=demoDb.events.filter(x=>x.id!==p.id)}
+  if(action==='setting'){demoDb.settings[p.key]=p.value}
+  return Promise.resolve({ok:true,events:JSON.parse(JSON.stringify(demoDb.events)),settings:{...demoDb.settings}});
+}
+
+/* ---------- עזרי תצוגה ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+function evRow(e){
+  if(e.type==='special') return `<button class="special" data-edit="${e.id}">🎂 ${esc(e.title.replace(/\s*🎂\s*/,''))}</button>`;
+  const p=PEOPLE[e.who]||PEOPLE.both, k=KIND[e.kind];
+  return `<button class="ev" data-edit="${e.id}" aria-label="${esc(p.name+': '+e.title+(e.time?' ב-'+e.time:''))}">
+    <span class="av" style="background:${p.c}">${p.e}</span>
+    <span class="t">${esc(e.title)}</span>
+    ${k?`<span class="k" aria-hidden="true">${k.e}</span>`:''}
+    ${e.repeat==='weekly'?'<span class="tm" aria-hidden="true">↻</span>':''}
+    <span class="tm">${e.time?esc(e.time)+(e.endTime?'–'+esc(e.endTime):''):''}</span>
+  </button>`;
+}
+function listFor(s,emptyText){
+  const items=itemsOn(s);
+  return items.length?items.map(evRow).join(''):`<div class="free">${emptyText||'פנוי ✨'}</div>`;
+}
+function bigDate(s,cls=''){
+  const d=parse(s);
+  return `<div class="dateline">
+    <div class="big ${cls}">${d.getDate()}</div>
+    <div class="side"><span class="mname">${MONTHS[d.getMonth()]}</span><span class="muted" style="font-size:13px">יום ${DAYS[d.getDay()]}</span>
+    ${isKids(s)?'<span class="kidsbadge">🧒 שבוע ילדים</span>':''}</div>
+  </div>`;
+}
+
+/* ---------- תצוגת היום ---------- */
+function viewToday(){
+  const t=today(), tm=addDays(t,1), me=PEOPLE[S.me]||PEOPLE.shalev;
+  const items=itemsOn(t).filter(e=>e.type!=='special').length;
+  let strip='';
+  for(let i=2;i<=5;i++){
+    const s=addDays(t,i), its=itemsOn(s);
+    const dots=its.slice(0,4).map(e=>e.type==='special'?'<span class="cake">🎂</span>':`<span class="dot" style="background:${(PEOPLE[e.who]||PEOPLE.both).c}"></span>`).join('');
+    strip+=`<button class="glass" data-goday="${s}" style="flex:1;border-radius:16px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px" aria-label="יום ${DAYS[parse(s).getDay()]} ${nice(s)}">
+      <span class="muted" style="font-size:11px">${DAYS1[parse(s).getDay()]}</span><span style="font-size:15px;font-weight:800">${parse(s).getDate()}</span><span class="dots">${dots}</span></button>`;
+  }
+  return `
+    <div class="hero">
+      <div class="hello">${greeting()}, ${me.name} ${me.e}</div>
+      ${bigDate(t,'huge')}
+    </div>
+    <section class="glass card" aria-label="היום">
+      <div class="cardhead"><span>היום</span><span class="muted" style="font-weight:400">${items?items+' דברים':''}</span></div>
+      ${listFor(t,'יום פנוי לגמרי ✨')}
+    </section>
+    <section class="glass card" aria-label="מחר" style="border-radius:22px">
+      <div class="cardhead"><span>מחר · ${DAYS[parse(tm).getDay()]} ${parse(tm).getDate()}</span>${isKids(tm)&&!isKids(t)?'<span class="kidsbadge">🧒 מתחיל שבוע ילדים</span>':''}</div>
+      ${listFor(tm)}
+    </section>
+    <div style="display:flex;gap:6px">${strip}</div>`;
+}
+
+/* ---------- תצוגת שבוע ---------- */
+function viewWeek(){
+  const sun=sundayOf(S.cursor), t=today(), kids=isKids(sun);
+  let rows='';
+  for(let i=0;i<7;i++){
+    const s=addDays(sun,i), d=parse(s);
+    rows+=`<div class="wday">
+      <div class="dbox ${s===t?'today':''}"><div class="dn">${DAYS[i]}</div><div class="dd">${d.getDate()}</div></div>
+      <div class="wcol">${listFor(s)}</div></div>`;
+  }
+  const end=addDays(sun,6);
+  return `
+    <div class="navrow">
+      <div class="dateline"><div class="big" style="font-size:76px;letter-spacing:-2px">${weekNo(sun)}</div>
+        <div class="side"><span class="mname" style="letter-spacing:.2em">שבוע</span><span class="muted" style="font-size:13px">${nice(sun)}–${nice(end)}</span></div></div>
+      ${navArrows('week')}
+    </div>
+    <section class="glass card ${kids?'kidsframe':''}" style="padding:8px 12px">
+      <div class="legend"><span>🦂 שלו</span><span>🦀 דור</span><span>💞 ביחד</span></div>
+      ${kids?'<div class="kidsbar">🧒 שבוע ילדים אצלנו</div>':''}
+      ${rows}
+    </section>`;
+}
+function navArrows(kind){
+  return `<div class="arrows">
+    <button class="arrow" data-nav="${kind}" data-dir="-1" aria-label="הקודם">›</button>
+    <button class="todaybtn" data-nav="${kind}" data-dir="0">היום</button>
+    <button class="arrow" data-nav="${kind}" data-dir="1" aria-label="הבא">‹</button></div>`;
+}
+
+/* ---------- תצוגת חודש ---------- */
+function viewMonth(){
+  const first=S.cursor.slice(0,8)+'01', fd=parse(first), t=today();
+  const start=sundayOf(first);
+  let cells='';
+  for(let i=0;i<42;i++){
+    const s=addDays(start,i), d=parse(s);
+    if(i===35 && d.getMonth()!==fd.getMonth()) break;
+    const its=itemsOn(s);
+    const dots=its.slice(0,4).map(e=>e.type==='special'?'<span class="cake">🎂</span>':`<span class="dot" style="background:${(PEOPLE[e.who]||PEOPLE.both).c}"></span>`).join('');
+    const mini=its.slice(0,3).map(e=>e.type==='special'?`<span class="sp">🎂 ${esc(e.title.replace(/\s*🎂\s*/,''))}</span>`:`<span style="background:${(PEOPLE[e.who]||PEOPLE.both).c}">${e.time?e.time+' ':''}${esc(e.title)}</span>`).join('')+(its.length>3?`<span class="sp" style="color:var(--muted)">+${its.length-3}</span>`:'');
+    cells+=`<button class="mcell ${d.getMonth()!==fd.getMonth()?'out':''} ${s===t?'today':''} ${s===S.sel?'sel':''} ${isKids(s)?'kids':''}" data-sel="${s}" aria-label="${d.getDate()} ${MONTHS[d.getMonth()]}${its.length?', '+its.length+' דברים':''}">
+      <span class="n">${d.getDate()}</span><span class="dots">${dots}</span><span class="mini">${mini}</span></button>`;
+  }
+  const sd=parse(S.sel);
+  return `
+    <div class="navrow">
+      <div class="dateline"><div class="big" style="font-size:96px">${fd.getMonth()+1}</div>
+        <div class="side"><span class="mname">${MONTHS[fd.getMonth()]}</span><span class="muted" style="font-size:13px">${fd.getFullYear()}</span></div></div>
+      ${navArrows('month')}
+    </div>
+    <section class="glass" style="padding:10px">
+      <div class="mgrid mhead">${DAYS1.map(x=>`<div>${x}</div>`).join('')}</div>
+      <div class="mgrid">${cells}</div>
+      <div class="legend" style="padding:8px 4px 0"><span>🦂 שלו</span><span>🦀 דור</span><span>💞 ביחד</span>${S.settings.kidsWeekStart?'<span style="border-bottom:3px solid var(--kids)">שבוע ילדים</span>':''}</div>
+    </section>
+    <section class="glass card seldaycard">
+      <div class="cardhead"><span>${S.sel===t?'היום · ':''}יום ${DAYS[sd.getDay()]} ${sd.getDate()} ב${MONTHS[sd.getMonth()]}</span>${isKids(S.sel)?'<span class="kidsbadge">🧒</span>':''}</div>
+      ${listFor(S.sel)}
+    </section>`;
+}
+
+/* ---------- תצוגת שנה ---------- */
+function viewYear(){
+  const y=Number(S.cursor.slice(0,4)), t=today();
+  let months='';
+  for(let m=0;m<12;m++){
+    const first=`${y}-${pad(m+1)}-01`, off=parse(first).getDay();
+    const len=new Date(y,m+1,0).getDate();
+    let cells='<span></span>'.repeat(off);
+    for(let d=1;d<=len;d++){
+      const s=`${y}-${pad(m+1)}-${pad(d)}`, its=itemsOn(s);
+      let bg='';
+      if(its.length){const sp=its.find(e=>e.type==='special');const w=new Set(its.map(e=>e.who));bg=sp?'var(--both)':w.size>1?'var(--both)':(PEOPLE[[...w][0]]||PEOPLE.both).c}
+      cells+=`<span class="${its.length?'has':''} ${s===t?'tdy':''}" ${bg?`style="background:${bg}"`:''}>${d}</span>`;
+    }
+    months+=`<button class="ymonth ${t.slice(0,7)===first.slice(0,7)?'cur':''}" data-month="${first}" aria-label="${MONTHS[m]} ${y}">
+      <div class="yt">${MONTHS[m]}</div><div class="ymini">${cells}</div></button>`;
+  }
+  return `
+    <div class="navrow">
+      <div class="dateline"><div class="big" style="font-size:76px;letter-spacing:-3px">${y}</div></div>
+      ${navArrows('year')}
+    </div>
+    <div class="ygrid">${months}</div>`;
+}
+
+/* ---------- מבנה העמוד ---------- */
+function header(){
+  return `<div class="top"><div class="brand">🧩 כדי שנהיה מתואמים</div>
+    <button class="iconbtn" data-open="settings" aria-label="הגדרות">⚙️</button></div>`;
+}
+function tabs(list,current){
+  const names={today:'היום',week:'שבוע',month:'חודש',year:'שנה'};
+  return `<div class="glass tabs" role="tablist">${list.map(v=>`<button class="tab ${v===current?'on':''}" role="tab" aria-selected="${v===current}" data-view="${v}">${names[v]}</button>`).join('')}</div>`;
+}
+function syncLine(){
+  if(DEMO) return '<div class="demo">מצב הדגמה – נתוני דמה בלבד, שום דבר לא נשמר</div>';
+  return S.syncedAt?`<div class="sync">עודכן ${pad(S.syncedAt.getHours())}:${pad(S.syncedAt.getMinutes())}</div>`:'';
+}
+const V={today:viewToday,week:viewWeek,month:viewMonth,year:viewYear};
+
+function render(){
+  applyTheme();
+  const root=document.getElementById('root');
+  if(!S.me||!S.pw){ root.innerHTML=loginView(); return; }
+  const deskView=S.view==='today'?'month':S.view;
+  root.innerHTML=`
+    <div class="wrap phone">${header()}${tabs(['today','week','month','year'],S.view)}${V[S.view]()}${syncLine()}</div>
+    <div class="desk">
+      <aside>${header()}${viewToday()}${syncLine()}</aside>
+      <main>${tabs(['week','month','year'],deskView)}${V[deskView]()}</main>
+    </div>
+    <button class="fab" data-open="add" aria-label="להוסיף ללוח">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--actfg)" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    ${S.sheet?sheetView():''}`;
+  if(S.sheet){const f=root.querySelector('.sheet [data-focus]');if(f&&S.sheet.justOpened){f.focus();S.sheet.justOpened=false}}
+}
+
+/* ---------- כניסה ---------- */
+function loginView(){
+  const me=S.me||'';
+  return `<div class="login"><form class="glass box" id="loginForm">
+    <h1>🧩 כדי שנהיה מתואמים</h1>
+    <div><span class="lbl">מי אני?</span>
+      <div class="who">
+        <button type="button" data-me="shalev" class="${me==='shalev'?'on':''}" style="${me==='shalev'?'background:var(--shalev)':''}"><span class="e">🦂</span>שלו</button>
+        <button type="button" data-me="dor" class="${me==='dor'?'on':''}" style="${me==='dor'?'background:var(--dor)':''}"><span class="e">🦀</span>דור</button>
+      </div></div>
+    ${DEMO?'<div class="demo">מצב הדגמה – אין צורך בסיסמה</div>':`<label><span class="lbl">הסיסמה המשותפת</span><input class="inp" type="password" id="pw" autocomplete="current-password" required></label>`}
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="primary" type="submit">כניסה</button>
+  </form></div>`;
+}
+
+/* ---------- חלון הוספה / עריכה ---------- */
+function openAdd(date){
+  S.sheet={mode:'add',justOpened:true,ev:{title:'',who:S.me||'both',kind:'',type:'event',date:date||(S.view==='month'?S.sel:today()),time:'',endTime:'',repeat:'none'}};
+  render();
+}
+function openEdit(id){
+  const e=S.events.find(x=>x.id===id); if(!e) return;
+  S.sheet={mode:'edit',justOpened:true,ev:{...e},confirmDel:false};
+  render();
+}
+function sheetView(){
+  if(S.sheet.mode==='settings') return settingsView();
+  const e=S.sheet.ev, sp=e.type==='special';
+  const whoBtn=w=>`<button type="button" data-who="${w}" class="${e.who===w?'on':''}" style="${e.who===w?'background:'+PEOPLE[w].c:''}" aria-pressed="${e.who===w}"><span class="e">${PEOPLE[w].e}</span>${PEOPLE[w].name}</button>`;
+  const rep=sp?e.repeat==='yearly':e.repeat==='weekly';
+  return `<div class="overlay" data-close="1"><form class="sheet" id="evForm" role="dialog" aria-modal="true" aria-label="${S.sheet.mode==='add'?'הוספה ללוח':'עריכה'}">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="top"><h2>${S.sheet.mode==='add'?'מה מוסיפים?':'עריכה'}</h2><button type="button" class="iconbtn" data-close="1" aria-label="סגירה">✕</button></div>
+    <div class="seg"><button type="button" data-type="event" class="${!sp?'on':''}">אירוע</button><button type="button" data-type="special" class="${sp?'on':''}">יום מיוחד 🎂</button></div>
+    ${sp?'':`<div><span class="lbl">קבועים – לחיצה אחת ממלאת</span><div class="chips">
+      ${KINDS.map(k=>`<button type="button" class="chip ${e.kind===k.k?'on':''}" data-kind="${k.k}" aria-pressed="${e.kind===k.k}">${k.e} ${k.t}</button>`).join('')}</div></div>`}
+    <label><span class="lbl">מה?</span><input class="inp" id="fTitle" value="${esc(e.title)}" maxlength="120" required data-focus="1" placeholder="${sp?'למשל: יום השנה של...':'למשל: ארוחה אצל ההורים'}"></label>
+    <div><span class="lbl">של מי?</span><div class="who">${whoBtn('shalev')}${whoBtn('dor')}${whoBtn('both')}</div></div>
+    <div class="two">
+      <label><span class="lbl">תאריך</span><input class="inp" type="date" id="fDate" value="${e.date}" required></label>
+      ${sp?'':`<label><span class="lbl">שעה (לא חובה)</span><input class="inp" type="time" id="fTime" value="${e.time||''}"></label>`}
+    </div>
+    ${sp?'':`<label><span class="lbl">עד שעה (לא חובה)</span><input class="inp" type="time" id="fEnd" value="${e.endTime||''}"></label>`}
+    <button type="button" class="switch" role="switch" aria-checked="${rep}" data-repeat="1"><span>${sp?'🔁 חוזר כל שנה':'🔁 חוזר כל שבוע (באותו יום)'}</span><span class="knob" aria-hidden="true"></span></button>
+    ${!sp&&e.repeat==='weekly'&&S.sheet.mode==='edit'?'<div class="hint">שינוי כאן משנה את כל הפעמים של האירוע הקבוע.</div>':''}
+    <button class="primary" type="submit">${S.sheet.mode==='add'?'להוסיף ללוח 💞':'לשמור'}</button>
+    ${S.sheet.mode==='edit'?`<button type="button" class="danger" data-del="1">${S.sheet.confirmDel?'בטוח? לחיצה נוספת מוחקת':'🗑️ מחיקה'}</button>`:''}
+  </form></div>`;
+}
+function readForm(){
+  const e=S.sheet.ev, q=id=>document.getElementById(id);
+  if(q('fTitle')) e.title=q('fTitle').value;
+  if(q('fDate')) e.date=q('fDate').value;
+  if(q('fTime')) e.time=q('fTime').value;
+  if(q('fEnd')) e.endTime=q('fEnd').value;
+}
+async function saveEvent(){
+  readForm();
+  const e=S.sheet.ev;
+  if(!e.title.trim()){toast('צריך לכתוב מה זה 🙂');return}
+  if(!e.date){toast('צריך לבחור תאריך');return}
+  if(e.type==='special'){e.time='';e.endTime='';e.kind='special'}
+  const btn=document.querySelector('#evForm .primary'); if(btn){btn.disabled=true;btn.textContent='שומר...'}
+  try{
+    const d=await api('save',{event:e});
+    S.events=d.events; remember(); S.sheet=null; S.sel=e.date; render(); toast('נוסף ללוח ✓');
+  }catch(err){ toast('לא נשמר – אין חיבור. נסו שוב'); if(btn){btn.disabled=false;btn.textContent='לנסות שוב'} }
+}
+async function deleteEvent(){
+  if(!S.sheet.confirmDel){readForm();S.sheet.confirmDel=true;render();return}
+  try{const d=await api('delete',{id:S.sheet.ev.id});S.events=d.events;remember();S.sheet=null;render();toast('נמחק')}
+  catch(err){toast('לא נמחק – אין חיבור')}
+}
+
+/* ---------- הגדרות ---------- */
+function settingsView(){
+  const k=S.settings.kidsWeekStart||'';
+  return `<div class="overlay" data-close="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="הגדרות">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="top"><h2>הגדרות</h2><button type="button" class="iconbtn" data-close="1" aria-label="סגירה" data-focus="1">✕</button></div>
+    <div><span class="lbl">מי משתמש בטלפון הזה?</span><div class="who">
+      <button type="button" data-setme="shalev" class="${S.me==='shalev'?'on':''}" style="${S.me==='shalev'?'background:var(--shalev)':''}"><span class="e">🦂</span>שלו</button>
+      <button type="button" data-setme="dor" class="${S.me==='dor'?'on':''}" style="${S.me==='dor'?'background:var(--dor)':''}"><span class="e">🦀</span>דור</button></div></div>
+    <div class="glass card" style="border-color:var(--kids)">
+      <div class="cardhead"><span>🧒 שבוע ילדים</span><span class="muted" style="font-weight:400">${k?'מסומן – שבוע כן, שבוע לא':'עוד לא הוגדר'}</span></div>
+      <label><span class="lbl">בחרו יום כלשהו בשבוע ילדים – והלוח יסמן משם כל שבוע שני</span><input class="inp" type="date" id="kidsDate" value="${k}"></label>
+      <div class="two"><button type="button" class="primary" style="height:48px;font-size:16px" data-kids="save">לשמור</button>
+      ${k?'<button type="button" class="ghost" data-kids="clear">לבטל סימון</button>':''}</div>
+    </div>
+    <button type="button" class="ghost" data-refresh="1">🔄 לרענן עכשיו</button>
+    <button type="button" class="danger" data-logout="1">יציאה מהטלפון הזה</button>
+    <div class="hint">גרסה 1.0 · התראות לטלפון יגיעו בגרסה 2</div>
+  </div></div>`;
+}
+async function setKids(v){
+  try{const d=await api('setting',{key:'kidsWeekStart',value:v?sundayOf(v):''});S.settings=d.settings;remember();render();toast(v?'שבוע ילדים מסומן ✓':'הסימון בוטל')}
+  catch(e){toast('לא נשמר – אין חיבור')}
+}
+function logout(){localStorage.removeItem('mt_pw');localStorage.removeItem('mt_cache');S.pw='';S.events=[];S.sheet=null;render()}
+
+/* ---------- לחיצות ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-close]'); if(!b) return;
+  const d=b.dataset;
+  if(d.close && e.target===b){S.sheet=null;render();return}
+  if(d.me){S.me=d.me;localStorage.setItem('mt_me',d.me);const pw=document.getElementById('pw')?.value;render();if(pw!=null)document.getElementById('pw').value=pw;return}
+  if(d.view){S.view=d.view;if(d.view!=='today'){S.cursor=today()}render();window.scrollTo(0,0);return}
+  if(d.nav){
+    const dir=Number(d.dir);
+    if(dir===0){S.cursor=today();S.sel=today()}
+    else if(d.nav==='week') S.cursor=addDays(S.cursor,7*dir);
+    else if(d.nav==='month'){S.cursor=addMonths(S.cursor,dir);S.sel=S.cursor.slice(0,8)+'01'}
+    else S.cursor=(Number(S.cursor.slice(0,4))+dir)+'-01-01';
+    render();return;
+  }
+  if(d.sel){S.sel=d.sel;render();if(window.innerWidth<1000)document.querySelector('.phone .seldaycard')?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(d.month){S.view='month';S.cursor=d.month;S.sel=d.month.slice(0,7)===today().slice(0,7)?today():d.month;render();window.scrollTo(0,0);return}
+  if(d.goday){S.view='month';S.cursor=d.goday;S.sel=d.goday;render();return}
+  if(d.open==='add'){openAdd();return}
+  if(d.open==='settings'){S.sheet={mode:'settings',justOpened:true};render();return}
+  if(d.edit){openEdit(d.edit);return}
+  if(!S.sheet) return;
+  if(d.type){readForm();const ev=S.sheet.ev;ev.type=d.type;ev.repeat=d.type==='special'?'yearly':'none';if(d.type==='event'&&ev.kind==='special')ev.kind='';render();return}
+  if(d.kind){readForm();const ev=S.sheet.ev;const prev=KIND[ev.kind];ev.kind=ev.kind===d.kind?'':d.kind;if(ev.kind&&(!ev.title||(prev&&ev.title===prev.t)))ev.title=KIND[ev.kind].t;render();return}
+  if(d.who){readForm();S.sheet.ev.who=d.who;render();return}
+  if(d.repeat){readForm();const ev=S.sheet.ev;const on=b.getAttribute('aria-checked')==='true';ev.repeat=on?'none':(ev.type==='special'?'yearly':'weekly');render();return}
+  if(d.del){deleteEvent();return}
+  if(d.setme){S.me=d.setme;localStorage.setItem('mt_me',d.setme);render();return}
+  if(d.kids){setKids(d.kids==='save'?document.getElementById('kidsDate').value:'');return}
+  if(d.refresh){S.sheet=null;load().then(ok=>ok&&toast('מעודכן ✓'));return}
+  if(d.logout){logout();return}
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(e.target.id==='evForm'){saveEvent();return}
+  if(e.target.id==='loginForm'){
+    const err=document.getElementById('loginErr');
+    if(!S.me){err.textContent='בחרו קודם מי אתם 🦂 / 🦀';return}
+    if(DEMO){S.pw='demo';load();return}
+    S.pw=document.getElementById('pw').value;
+    const btn=e.target.querySelector('.primary');btn.disabled=true;btn.textContent='בודק...';
+    try{const d=await api('load');localStorage.setItem('mt_pw',S.pw);S.events=d.events;S.settings=d.settings||{};S.syncedAt=new Date();remember();render()}
+    catch(x){S.pw='';btn.disabled=false;btn.textContent='כניסה';
+      err.textContent=x.message==='wrong_password'?'הסיסמה לא נכונה':x.message==='locked'?'יותר מדי ניסיונות – נסו שוב בעוד 10 דקות':'אין חיבור לשרת – בדקו אינטרנט ונסו שוב'}
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.pw&&!S.sheet)load(true)});
+setInterval(()=>{if(S.pw&&!S.sheet&&!document.hidden)load(true);else applyTheme()},120000);
+
+/* ---------- התחלה ---------- */
+render();
+if(DEMO&&S.me){S.pw='demo'}
+if(S.me&&S.pw) load(true);
+</script>
+</body>
+</html>
